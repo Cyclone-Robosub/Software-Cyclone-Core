@@ -248,6 +248,11 @@ std::map<std::string,std::pair<bool,std::shared_ptr<Command>>> MissionFileParser
     json failure = tree["failure"];
     bool used_this_round = false;
 
+    if (registry.find(ref) == registry.end()) {
+        std::string error_msg = "Tree references a command (" + std::string(ref) + ") that does not exist";
+        throw std::runtime_error(error_msg);
+    }
+
     if (next != nullptr) {
         updated_registry = parse_tree(next, updated_registry);
         // Prevent double-defined tree nodes
