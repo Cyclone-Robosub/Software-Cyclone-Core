@@ -1,0 +1,42 @@
+{
+    "commands": [
+        {
+            "reference": "waypoint_example",
+            "action": "drive_to_world_waypoint",
+            "parameters": {
+                "goal_waypoint": {
+                    "x": 10.0,
+                    "y": 42.0,
+                    "z": 15.0,
+                    "roll": 9.2,
+                    "pitch": 12.5,
+                    "yaw": 13.9
+                },
+                "waypoint_mask": {
+                    "x": true,
+                    "y": true,
+                    "z": true,
+                    "roll": true,
+                    "pitch": true,
+                    "yaw": true
+                },
+                "tolerance": {
+                    "x": 0.2,
+                    "y": 0.5,
+                    "z": 0.7,
+                    "roll": 2,
+                    "pitch": 2,
+                    "yaw": 2
+                },
+                "hold_time": 2.0,
+                "timeout": 30
+            }
+        }
+    ],
+    "tree": {
+        "ref": "na_reference",
+        "next": {
+            "ref": "another_ref"
+        }
+    }
+}

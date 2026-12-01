@@ -230,10 +230,15 @@ void MissionFileParser::parse_new_files() {
                 command_registry[reference] = {false, command_entry};
             }
             json tree = mission_file_data["tree"];
+            std::cout << "parsing tree\n";
             command_registry = parse_tree(tree, command_registry);
+            std::cout << "making root\n";
             auto root = std::make_shared<Root>();
+            std::cout << "setting root next\n";
             root->set_next(command_registry[tree["ref"]].second);
+            std::cout << "adding to parsed missions\n";
             parsed_missions.push_back(Mission(root,file_name));
+            std::cout << "getting next unparsed mission\n";
             mission_files_not_yet_parsed.pop();
         } catch (const std::exception& e) {
             throw std::runtime_error("Was on command \"" + reference + "\" and failed to parse mission file \"" + file_name + "\": " + e.what());

@@ -83,6 +83,10 @@ TEST_F(TestParser, DuplicateNodeErr) {
     EXPECT_ANY_THROW(parser->parse_new_files());
 }
 
+TEST_F(TestParser, UndefinedRefInTree) {
+    
+}
+
 // High Priority Tests:
 /*
 Trees Fail to parse if there are duplicate nodes
