@@ -15,6 +15,8 @@ add_executable(mission_file_builder
   src/mission_file_builder.cpp
   )
 
+target_link_libraries(mission_file_builder menu)
+target_link_libraries(mission_file_builder panel)
 target_link_libraries(mission_file_builder ncursesw)
 
 if(BUILD_TESTING)
