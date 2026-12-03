@@ -83,8 +83,16 @@ TEST_F(TestParser, DuplicateNodeErr) {
     EXPECT_ANY_THROW(parser->parse_new_files());
 }
 
-TEST_F(TestParser, UndefinedRefInTree) {
-    
+TEST_F(TestParser, UndefinedRefInTreeOnlyNode) {
+    create_parser();
+    parser->add_file_to_parse("test_undefined_command.json");
+    EXPECT_ANY_THROW(parser->parse_new_files());
+}
+
+TEST_F(TestParser, UndefinedRefInTreeTwoNodes) {
+    create_parser();
+    parser->add_file_to_parse("test_undefined_command_2.json");
+    EXPECT_ANY_THROW(parser->parse_new_files());
 }
 
 // High Priority Tests:
