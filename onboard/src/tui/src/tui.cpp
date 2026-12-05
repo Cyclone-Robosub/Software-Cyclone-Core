@@ -840,7 +840,7 @@ std::string Dashboard::get_ping() { // TODO: when robot looses connection ping h
         execlp("ping", "ping", "-c 1", "propulsion.local", NULL);
         close(pipe_fds[0]); // should never get here (or past here, i.e. to the return)
         close(pipe_fds[1]);
-        return "error";
+        exit(42);
     }
 }
 
