@@ -491,11 +491,11 @@ void Dashboard_TUI::delete_or_direction() {
         }
     }
     else { // direction key
-        if (c == 67 && cursor_pos < num_read) { // right
+        if (c == 67) { // right
             write(STDOUT_FILENO, "\x1B[1C", 4);
             current_window_index = (current_window_index + 1) % windows.size();
         }
-        if (c == 68 && cursor_pos > 0) { // left
+        if (c == 68) { // left
             write(STDOUT_FILENO, "\x1B[1D", 4);
             current_window_index = (current_window_index + windows.size() -1) % windows.size();
         }
